@@ -157,9 +157,10 @@ class Item:
             size_report = f", {self.size:d} {line_format}"
         else:
             size_report = ""
+        # 修改点：增加 [DEAD CODE] 标记，调整置信度文字格式
         return (
             f"{utils.format_path(self.filename)}:{self.first_lineno:d}: "
-            f"{self.message} ({self.confidence}% confidence{size_report})"
+            f"[DEAD CODE] {self.message} (confidence: {self.confidence}%{size_report})"
         )
 
     def get_whitelist_string(self):
