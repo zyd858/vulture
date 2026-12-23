@@ -48,15 +48,15 @@ def test_logging(v, capsys):
 
 def test_item_report(check_report):
     expected = """\
-{filename}:1: unused import 'foo' (90% confidence)
-{filename}:3: unused class 'Foo' (60% confidence)
-{filename}:7: unused method 'bar' (60% confidence)
-{filename}:8: unused attribute 'foobar' (60% confidence)
-{filename}:9: unused variable 'foobar' (60% confidence)
-{filename}:10: unused variable '\u65e5\u672c\u4eba' (60% confidence)
-{filename}:12: unreachable code after 'return' (100% confidence)
-{filename}:14: unused property 'myprop' (60% confidence)
-{filename}:18: unused function 'myfunc' (60% confidence)
+{filename}:1: [DEAD CODE] unused import 'foo' (confidence: 90%)
+{filename}:3: [DEAD CODE] unused class 'Foo' (confidence: 60%)
+{filename}:7: [DEAD CODE] unused method 'bar' (confidence: 60%)
+{filename}:8: [DEAD CODE] unused attribute 'foobar' (confidence: 60%)
+{filename}:9: [DEAD CODE] unused variable 'foobar' (confidence: 60%)
+{filename}:10: [DEAD CODE] unused variable '\u65e5\u672c\u4eba' (confidence: 60%)
+{filename}:12: [DEAD CODE] unreachable code after 'return' (confidence: 100%)
+{filename}:14: [DEAD CODE] unused property 'myprop' (confidence: 60%)
+{filename}:18: [DEAD CODE] unused function 'myfunc' (confidence: 60%)
 """
     check_report(mock_code, expected)
 
